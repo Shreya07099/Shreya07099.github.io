@@ -343,10 +343,38 @@ main {
   margin: 0;
 }
 
+.blog-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1.6rem 0 0;
+}
+
+.blog-filters button {
+  background: var(--bg-elev);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 0.35rem 0.75rem;
+  font: inherit;
+  font-size: 0.86rem;
+  cursor: pointer;
+}
+
+.blog-filters button.is-active {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.blog-empty {
+  margin-top: 1.4rem;
+  color: var(--muted);
+}
+
 .blog-list {
   display: grid;
   gap: 1.15rem;
-  margin-top: 2.2rem;
+  margin-top: 1.2rem;
 }
 
 .blog-card {

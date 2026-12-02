@@ -1,11 +1,25 @@
 window.SITE = window.SITE || {};
 window.SITE.blogPosts = [
   {
+    id: "pragmatic-interpretability",
+    title: "Pragmatic Interpretability: Does it really achieve its goal?",
+    author: "Shreya Nair",
+    date: "2 December 2026",
+    dateISO: "2026-12-02",
+    tags: ["Interpretability"],
+    externalUrl:
+      "https://shre0608.substack.com/p/pragmatic-interpretability-does-it",
+    excerpt:
+      "Pragmatic Interpretability, the DeepMind approach popularised by Neel Nanda, aims to make AGI go well by pointing mechanistic interpretability at safety-relevant proxy tasks. I score it on seven axes. It does well at directing work toward safety goals and speeding up progress. It is weaker at turning findings into interventions, scaling to frontier models, and generalising past the proxy task.",
+  },
+  {
     id: "alignment-lifecycle",
     title:
       "Where Alignment Is Applied Matters: How Easily LLM Alignment Methods Can Be Bypassed",
     author: "Shre0608",
     date: "17 November 2026",
+    dateISO: "2026-11-17",
+    tags: ["Alignment"],
     excerpt:
       "Alignment methods are applied at different stages of building an LLM. The stage matters for how well they work, and how easily they can be bypassed.",
     body: [

@@ -90,32 +90,96 @@
   renderCards("project-grid", site.projects, "project-card");
   renderCards("mini-grid", site.miniProjects, "project-card mini-card");
 
+  function sortedPosts() {
+    return (site.blogPosts || []).slice().sort(function (a, b) {
+      return String(b.dateISO || "").localeCompare(String(a.dateISO || ""));
+    });
+  }
+
+  function postHref(post) {
+    if (post.externalUrl) return post.externalUrl;
+    return "#/blog/" + post.id;
+  }
+
   const blogList = document.getElementById("blog-list");
-  (site.blogPosts || []).forEach(function (post) {
-    const card = document.createElement("article");
-    card.className = "blog-card";
+  const filterBar = document.getElementById("blog-filters");
+  let activeFilter = "All";
 
-    const h3 = document.createElement("h3");
-    const link = document.createElement("a");
-    link.href = "#/blog/" + post.id;
-    link.textContent = post.title;
-    h3.appendChild(link);
+  function uniqueTags() {
+    const tags = {};
+    sortedPosts().forEach(function (post) {
+      (post.tags || []).forEach(function (tag) {
+        tags[tag] = true;
+      });
+    });
+    return ["All"].concat(Object.keys(tags));
+  }
 
-    const meta = document.createElement("p");
-    meta.className = "post-meta";
-    meta.textContent = formatMeta(post);
+  function renderFilters() {
+    if (!filterBar) return;
+    filterBar.replaceChildren();
+    uniqueTags().forEach(function (tag) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.textContent = tag;
+      button.classList.toggle("is-active", tag === activeFilter);
+      button.addEventListener("click", function () {
+        activeFilter = tag;
+        renderFilters();
+        renderBlogList();
+      });
+      filterBar.appendChild(button);
+    });
+  }
 
-    const excerpt = document.createElement("p");
-    excerpt.textContent = post.excerpt || "";
+  function renderBlogList() {
+    if (!blogList) return;
+    blogList.replaceChildren();
+    const posts = sortedPosts().filter(function (post) {
+      if (activeFilter === "All") return true;
+      return (post.tags || []).indexOf(activeFilter) !== -1;
+    });
+    if (!posts.length) {
+      const empty = document.createElement("p");
+      empty.className = "blog-empty";
+      empty.textContent = "No posts in this filter.";
+      blogList.appendChild(empty);
+      return;
+    }
+    posts.forEach(function (post) {
+      const card = document.createElement("article");
+      card.className = "blog-card";
 
-    const read = document.createElement("a");
-    read.className = "text-link";
-    read.href = "#/blog/" + post.id;
-    read.textContent = "Read post";
+      const h3 = document.createElement("h3");
+      const link = document.createElement("a");
+      link.href = postHref(post);
+      link.textContent = post.title;
+      if (post.externalUrl) {
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+      }
+      h3.appendChild(link);
 
-    card.append(h3, meta, excerpt, read);
-    blogList.appendChild(card);
-  });
+      const meta = document.createElement("p");
+      meta.className = "post-meta";
+      meta.textContent = formatMeta(post);
+
+      const excerpt = document.createElement("p");
+      excerpt.textContent = post.excerpt || "";
+
+      const read = document.createElement("a");
+      read.className = "text-link";
+      read.href = postHref(post);
+      read.textContent = post.externalUrl ? "Read on Substack" : "Read post";
+      if (post.externalUrl) {
+        read.target = "_blank";
+        read.rel = "noopener noreferrer";
+      }
+
+      card.append(h3, meta, excerpt, read);
+      blogList.appendChild(card);
+    });
+  }
 
   function wordCount(post) {
     let text = (post.title || "") + " " + (post.excerpt || "");
@@ -140,9 +204,12 @@
     const parts = [];
     if (post.author) parts.push("by " + post.author);
     if (post.date) parts.push(post.date);
-    parts.push(readingTime(post));
+    if (!post.externalUrl) parts.push(readingTime(post));
     return parts.join(" · ");
   }
+
+  renderFilters();
+  renderBlogList();
 
   function renderPost(post) {
     document.getElementById("post-title").textContent = post.title;
@@ -245,7 +312,7 @@
       const post = (site.blogPosts || []).find(function (item) {
         return item.id === parsed.id;
       });
-      if (!post) {
+      if (!post || post.externalUrl || !post.body) {
         location.hash = "#/blog";
         return;
       }
