@@ -11,6 +11,24 @@
     if (site[key] != null) el.textContent = site[key];
   });
 
+  const homeAbout = document.getElementById("home-about");
+  (site.homeAbout || []).forEach(function (paragraph) {
+    const p = document.createElement("p");
+    if (typeof paragraph === "string") {
+      p.textContent = paragraph;
+    } else {
+      p.appendChild(document.createTextNode(paragraph.before || ""));
+      const a = document.createElement("a");
+      a.href = site.pragmaticInterpUrl;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      a.textContent = paragraph.linkText || "here";
+      p.appendChild(a);
+      p.appendChild(document.createTextNode(paragraph.after || ""));
+    }
+    homeAbout.appendChild(p);
+  });
+
   const aboutCopy = document.getElementById("about-copy");
   site.about.forEach(function (paragraph) {
     const p = document.createElement("p");
@@ -347,13 +365,94 @@
     });
   });
 
-  const aboutCta = document.getElementById("about-cta");
-  if (aboutCta) {
-    aboutCta.addEventListener("click", function (event) {
-      event.preventDefault();
-      location.hash = "#/";
-      const about = document.getElementById("about");
-      if (about) about.scrollIntoView();
+  const themeToggle = document.getElementById("theme-toggle");
+  function currentTheme() {
+    return document.documentElement.getAttribute("data-theme") === "light"
+      ? "light"
+      : "dark";
+  }
+
+  function applyTheme(theme) {
+    document.documentElement.setAttribute("data-theme", theme);
+    themeToggle.setAttribute(
+      "aria-label",
+      theme === "dark" ? "Switch to light theme" : "Switch to dark theme"
+    );
+    try {
+      localStorage.setItem("sn-theme", theme);
+    } catch (err) {}
+  }
+
+  applyTheme(currentTheme());
+  themeToggle.addEventListener("click", function () {
+    applyTheme(currentTheme() === "dark" ? "light" : "dark");
+  });
+
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  document.querySelectorAll(".nav-card").forEach(function (card) {
+    card.addEventListener("pointerenter", function (event) {
+      if (reduceMotion) return;
+      const rect = card.getBoundingClientRect();
+      for (let i = 0; i < 7; i += 1) {
+        const spark = document.createElement("span");
+        spark.className = "nav-card-spark";
+        spark.style.left = event.clientX - rect.left + "px";
+        spark.style.top = event.clientY - rect.top + "px";
+        spark.style.setProperty("--dx", (Math.random() * 46 - 23).toFixed(1) + "px");
+        spark.style.setProperty("--dy", (Math.random() * 46 - 23).toFixed(1) + "px");
+        card.appendChild(spark);
+        window.setTimeout(function () {
+          spark.remove();
+        }, 640);
+      }
+    });
+  });
+
+  const canvas = document.getElementById("particle-field");
+  if (canvas && canvas.getContext && !reduceMotion) {
+    const ctx = canvas.getContext("2d");
+    const particles = [];
+    function resize() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    function seed() {
+      particles.length = 0;
+      const count = Math.min(42, Math.floor(window.innerWidth / 36));
+      for (let i = 0; i < count; i += 1) {
+        particles.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          r: Math.random() * 1.2 + 0.3,
+          vx: (Math.random() - 0.5) * 0.12,
+          vy: (Math.random() - 0.5) * 0.12,
+          a: Math.random() * 0.28 + 0.08,
+        });
+      }
+    }
+    function tick() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles.forEach(function (p) {
+        p.x += p.vx;
+        p.y += p.vy;
+        if (p.x < 0) p.x = canvas.width;
+        if (p.x > canvas.width) p.x = 0;
+        if (p.y < 0) p.y = canvas.height;
+        if (p.y > canvas.height) p.y = 0;
+        ctx.beginPath();
+        ctx.fillStyle = "rgba(183, 164, 224," + p.a + ")";
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fill();
+      });
+      window.requestAnimationFrame(tick);
+    }
+    resize();
+    seed();
+    tick();
+    window.addEventListener("resize", function () {
+      resize();
+      seed();
     });
   }
 

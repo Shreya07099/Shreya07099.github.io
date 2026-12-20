@@ -1,9 +1,15 @@
 window.SITE = {
   name: "Shreya Nair",
+  monogram: "SN",
   role: "Final-year student at VIT Vellore · mechanistic interpretability research",
   pitch:
     "Working on understanding why language models work the way they do",
+  researchFocus: "Suppressing Evaluation Awareness in Language Models",
+  researchDescriptor: "AI SAFETY · MECHANISTIC INTERPRETABILITY",
   email: "shre0608@gmail.com",
+  cvUrl: "Shreya_Nair_CV.pdf?v=2",
+  pragmaticInterpUrl:
+    "https://shre0608.substack.com/p/pragmatic-interpretability-does-it",
   contactLead:
     "Open to conversations about mechanistic interpretability, representation geometry, and research collaborations.",
   socials: [
@@ -12,6 +18,17 @@ window.SITE = {
       label: "LinkedIn",
       href: "https://www.linkedin.com/in/shreya-nair-2171b4266/",
     },
+  ],
+  homeAbout: [
+    "Hi there! I'm Shreya Nair, a final-year student at VIT Vellore, working in mechanistic interpretability. I genuinely love how models work, but to me, the goal isn't just understanding anymore. It's using that understanding to make systems safer, with a clear goal in mind.",
+    "I'm a serious believer in pragmatic interp. I don't believe it's a complete solution to ensure AGI safety in the future, but it's a start, and it has its own limitations and its own advantages.",
+    {
+      before: "",
+      linkText: "Read my thoughts on pragmatic interp here",
+      after: ".",
+    },
+    "Right now, I'm using that approach to focus on one major goal through my projects: suppressing evaluation awareness in models. That doesn't cover the full scope of my work, but yes, it is the goal I'm focusing on.",
+    "I'm always happy to connect, share my work, and learn from others!",
   ],
   about: [
     "Hello! I am Shreya, a student in the final year of studies at Vellore Institute of Technology, currently trying to venture into the field of mechanistic interpretability. To be more precise, my interests lie specifically in the mechanisms of why: i.e., what happens inside the models when generating a certain output, rejecting a request, or changing the tone of a response midway through.",
