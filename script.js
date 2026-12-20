@@ -30,18 +30,22 @@
   });
 
   const aboutCopy = document.getElementById("about-copy");
-  site.about.forEach(function (paragraph) {
-    const p = document.createElement("p");
-    p.textContent = paragraph;
-    aboutCopy.appendChild(p);
-  });
+  if (aboutCopy) {
+    site.about.forEach(function (paragraph) {
+      const p = document.createElement("p");
+      p.textContent = paragraph;
+      aboutCopy.appendChild(p);
+    });
+  }
 
   const skillList = document.getElementById("skill-list");
-  site.skills.forEach(function (skill) {
-    const li = document.createElement("li");
-    li.textContent = skill;
-    skillList.appendChild(li);
-  });
+  if (skillList) {
+    site.skills.forEach(function (skill) {
+      const li = document.createElement("li");
+      li.textContent = skill;
+      skillList.appendChild(li);
+    });
+  }
 
   function fillLinkList(list) {
     if (!list) return;
