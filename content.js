@@ -42,8 +42,7 @@ window.SITE = {
         "PyTorch",
         "Activation steering",
       ],
-      paperUrl:
-        "https://drive.google.com/file/d/1tMecTZ1VacwnctJTo_w5YIUgxvC39WmH/view?usp=sharing",
+      paperUrl: "https://zenodo.org/records/25423503",
       repoUrl:
         "https://github.com/Shreya07099/valence-arousal-representation-in-llms",
     },
