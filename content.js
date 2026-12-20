@@ -48,8 +48,35 @@ window.SITE = {
     "Causal inference",
     "NLP",
   ],
+  evaluationAwareness: {
+    title: "Suppressing Evaluation Awareness",
+    overview: [
+      "This is my current overarching research direction. I am using mechanistic interpretability, and a pragmatic approach to it, to work toward suppressing evaluation awareness in language models.",
+      "The goal is not only to understand how models work, but to use that understanding to make systems safer. Evaluation awareness matters because a model that can tell it is being tested may behave differently from how it behaves in ordinary use.",
+    ],
+    objectives: [
+      "Study how evaluation awareness shows up in model internals, not only in final outputs.",
+      "Test whether interpretability tools can detect or interrupt that awareness.",
+      "Keep the work tied to safety-relevant questions, while remaining clear about the limits of each study.",
+    ],
+    methods: [
+      "Activation steering and analysis of hidden states in PyTorch.",
+      "Jacobian-lens / J-space views of hidden states, used as a candidate global workspace.",
+      "Small, single-configuration experiments that report weak or negative results when the signal is not clean.",
+    ],
+    projectIds: ["j-space-traces"],
+    updates: [
+      {
+        label: "J-space traces of negative-valence steering",
+        text: "Steering changed J-space, but the study did not find a clean awareness signal. Token blocking was a small nudge rather than a reset.",
+        href: "https://drive.google.com/file/d/18_BqicUTrd8n4tG8mKdkixGnaU8uMK1V/view?usp=sharing",
+        linkText: "Paper",
+      },
+    ],
+  },
   projects: [
     {
+      id: "steering-under-momentum",
       title:
         "Steering Under Momentum: Mid-Generation Affective Switches in Valence and Arousal",
       blurb:
@@ -64,14 +91,13 @@ window.SITE = {
       repoUrl:
         "https://github.com/Shreya07099/valence-arousal-representation-in-llms",
     },
-  ],
-  miniProjects: [
     {
+      id: "j-space-traces",
       title: "J-space traces of negative-valence steering",
       blurb:
         "This project tests whether steering Gemma-2-2B-it toward negative valence (a vector injected at layer 12, using a valence-arousal subspace) leaves a measurable trace in the J-space, the Jacobian-lens view of the model's hidden states, which Anthropic proposed as a kind of global workspace. It asks three questions: how steering changes J-space, whether J-space tokens show any sign of awareness of the steering, and whether blocking negative-valence tokens at the output head can counteract it. Steering shifted J-space by about 10% from the unsteered path (mean cosine similarity 0.896). The awareness signal was weak: about 67% of top J-space tokens matched an awareness dictionary, but mostly through punctuation and fragments rather than meaningful words. Blocking 77 negative-valence tokens only slightly moved internals (about 5%) and fired on a minority of prompts. The takeaway is modest: steering does change J-space, but there is no clean awareness signal, and token blocking is a small nudge rather than a reset. It is a single-configuration study (one model, one angle, one strength, one injection layer), and it is open about its limits.",
       tags: [
-        "Mini project",
+        "Evaluation awareness",
         "Gemma-2-2B-it",
         "J-space",
         "Activation steering",

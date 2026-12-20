@@ -288,6 +288,26 @@ main {
   text-transform: uppercase;
 }
 
+.research-cta {
+  display: inline-block;
+  margin-top: 1.25rem;
+  padding: 0.48rem 0.9rem;
+  border: 1px solid rgba(183, 164, 224, 0.45);
+  border-radius: 999px;
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 0.9rem;
+  letter-spacing: 0.01em;
+  transition: border-color var(--ease), color var(--ease), box-shadow var(--ease);
+}
+
+.research-cta:hover,
+.research-cta:focus-visible {
+  border-color: var(--accent);
+  color: var(--accent-strong);
+  box-shadow: 0 0 18px var(--glow);
+}
+
 .home-about p {
   margin: 0 0 1.05rem;
   color: var(--muted);
@@ -307,7 +327,7 @@ main {
   max-width: var(--max);
   margin: 0 auto 1rem;
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 0.9rem;
 }
 
@@ -400,6 +420,78 @@ main {
 
 .page-section {
   padding-top: 3.4rem;
+}
+
+.research-page {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 3.4rem 0 1rem;
+}
+
+.research-page h1 {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(2.1rem, 4.4vw, 3.1rem);
+  font-weight: 500;
+  line-height: 1.12;
+}
+
+.research-block {
+  margin-top: 2.4rem;
+}
+
+.research-block h2 {
+  margin: 0 0 0.9rem;
+  font-family: var(--font-serif);
+  font-size: 1.55rem;
+  font-weight: 500;
+}
+
+.research-copy p,
+.research-list,
+.research-update p {
+  color: var(--muted);
+}
+
+.research-copy p {
+  margin: 0 0 1rem;
+}
+
+.research-list {
+  margin: 0;
+  padding-left: 1.2rem;
+}
+
+.research-list li {
+  margin: 0 0 0.45rem;
+}
+
+.research-updates {
+  display: grid;
+  gap: 1rem;
+}
+
+.research-update {
+  background: var(--bg-elev);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.15rem 1.2rem 1.05rem;
+}
+
+.research-update h3 {
+  margin: 0 0 0.45rem;
+  font-family: var(--font-serif);
+  font-size: 1.28rem;
+  font-weight: 500;
+}
+
+.research-update p {
+  margin: 0 0 0.7rem;
+}
+
+.research-update a {
+  color: var(--ink);
+  text-underline-offset: 0.18em;
 }
 
 .section-head h2,
@@ -776,6 +868,7 @@ main {
 
 @media (prefers-reduced-motion: reduce) {
   .nav-card,
+  .research-cta,
   .site-nav a,
   .nav-card-spark {
     transition: none;

@@ -110,7 +110,56 @@
   }
 
   renderCards("project-grid", site.projects, "project-card");
-  renderCards("mini-grid", site.miniProjects, "project-card mini-card");
+
+  const research = site.evaluationAwareness || {};
+  function fillParagraphs(targetId, items) {
+    const target = document.getElementById(targetId);
+    if (!target) return;
+    (items || []).forEach(function (text) {
+      const p = document.createElement("p");
+      p.textContent = text;
+      target.appendChild(p);
+    });
+  }
+  function fillList(targetId, items) {
+    const target = document.getElementById(targetId);
+    if (!target) return;
+    (items || []).forEach(function (text) {
+      const li = document.createElement("li");
+      li.textContent = text;
+      target.appendChild(li);
+    });
+  }
+  fillParagraphs("eval-overview", research.overview);
+  fillList("eval-objectives", research.objectives);
+  fillList("eval-methods", research.methods);
+
+  const relatedProjects = (site.projects || []).filter(function (project) {
+    return (research.projectIds || []).indexOf(project.id) !== -1;
+  });
+  renderCards("eval-project-grid", relatedProjects, "project-card");
+
+  const updates = document.getElementById("eval-updates");
+  if (updates) {
+    (research.updates || []).forEach(function (item) {
+      const article = document.createElement("article");
+      article.className = "research-update";
+      const h3 = document.createElement("h3");
+      h3.textContent = item.label;
+      const p = document.createElement("p");
+      p.textContent = item.text;
+      article.append(h3, p);
+      if (item.href) {
+        const a = document.createElement("a");
+        a.href = item.href;
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+        a.textContent = item.linkText || "Open";
+        article.appendChild(a);
+      }
+      updates.appendChild(article);
+    });
+  }
 
   function sortedPosts() {
     return (site.blogPosts || []).slice().sort(function (a, b) {
@@ -282,7 +331,7 @@
     var legacy = {
       "#about": "#/",
       "#work": "#/projects",
-      "#mini": "#/mini",
+      "#mini": "#/projects",
       "#contact": "#/contact",
       "#top": "#/",
     };
@@ -297,7 +346,11 @@
     if (parts[0] === "blog" && parts[1]) return { page: "post", id: parts[1] };
     if (parts[0] === "blog") return { page: "blog" };
     if (parts[0] === "projects") return { page: "projects" };
-    if (parts[0] === "mini") return { page: "mini" };
+    if (parts[0] === "mini") {
+      location.hash = "#/projects";
+      return parseRoute();
+    }
+    if (parts[0] === "evaluation") return { page: "evaluation" };
     if (parts[0] === "contact") return { page: "contact" };
     return { page: "home" };
   }
@@ -307,7 +360,7 @@
     blog: document.getElementById("page-blog"),
     post: document.getElementById("page-post"),
     projects: document.getElementById("page-projects"),
-    mini: document.getElementById("page-mini"),
+    evaluation: document.getElementById("page-evaluation"),
     contact: document.getElementById("page-contact"),
   };
 
@@ -348,7 +401,7 @@
       home: site.name,
       blog: "Blog | " + site.name,
       projects: "Projects | " + site.name,
-      mini: "Mini projects | " + site.name,
+      evaluation: "Suppressing Evaluation Awareness | " + site.name,
       contact: "Contact | " + site.name,
     };
     document.title = titles[parsed.page] || site.name;
