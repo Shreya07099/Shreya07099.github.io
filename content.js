@@ -7,7 +7,8 @@ window.SITE = {
   researchFocus: "Suppressing Evaluation Awareness in Language Models",
   researchDescriptor: "AI SAFETY · MECHANISTIC INTERPRETABILITY",
   email: "shre0608@gmail.com",
-  cvUrl: "Shreya_Nair_CV.pdf?v=2",
+  cvUrl:
+    "https://drive.google.com/file/d/1yHf88TpNVjAanw3TcDFuO4TCf5cs-iep/view?usp=sharing",
   pragmaticInterpUrl:
     "https://shre0608.substack.com/p/pragmatic-interpretability-does-it",
   contactLead:
